@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>QRForge — Free QR Code Generator | Create QR Codes Online</title>
+    <meta name="description" content="QRForge is a free online QR code generator. Create QR codes for links, text, Wi-Fi, email and phone numbers in seconds. Customize colors and size, then download your QR code as PNG or SVG — free, no sign-up, no watermark." />
+    <meta name="keywords" content="free qr code generator, qr code maker, create qr code online, qr code for wifi, qr code for link, qr code generator free, qr code download png, qr code svg, custom qr code, qr code for business, bulk qr codes, qr code for menu, qr code for contact" />
+    <meta property="og:title" content="QRForge — Free QR Code Generator | Create QR Codes Online" />
+    <meta property="og:description" content="Create free QR codes for links, text, Wi-Fi, email and phone numbers. Customize colors, download as PNG or SVG — no sign-up, no watermark." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f4fb; --surface:#ffffff; --surface-2:#eceef8; --surface-3:#e1e2f2;
+        --ink:#14142a; --ink-2:#3d3d56; --muted:#68687f; --line:#dfe1ef;
+        --violet:#7C3AED; --violet-2:#8B5CF6; --lav:#A78BFA;
+        --slate:#0F172A; --slate-2:#1E293B;
+        --grad:linear-gradient(92deg,#7C3AED 0%,#A855F7 52%,#0F172A 100%);
+        --grad-soft:linear-gradient(120deg,rgba(124,58,237,.14),rgba(15,23,42,.12));
+        --workspace:#e6e6f2; --panel:#ffffff;
+        --shadow:0 10px 30px rgba(30,20,80,.10);
+        --shadow-lg:0 24px 60px rgba(30,20,80,.18);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d0d1a; --surface:#181826; --surface-2:#202033; --surface-3:#2a2a40;
+          --ink:#f3f3fa; --ink-2:#cfcfe0; --muted:#9a9ab0; --line:#2c2c42;
+          --workspace:#24243a; --panel:#1a1a2b;
+          --shadow:0 10px 30px rgba(0,0,0,.45);
+          --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+      button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      button{font-family:inherit;cursor:pointer}
+      a{color:inherit}
+      img{max-width:100%}
+      ::selection{background:rgba(124,58,237,.28)}
+
+      /* ---------- Header ---------- */
+      header.topbar{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:10px 20px}
+      .logo{font-size:30px;font-weight:800;letter-spacing:-1px;text-decoration:none;line-height:1}
+      .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .logo small{display:block;font-size:9.5px;font-weight:600;letter-spacing:2.5px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:2px}
+      nav.mainnav{display:flex;gap:4px;margin-left:6px}
+      nav.mainnav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink-2);padding:9px 13px;border-radius:9px;min-height:36px;display:inline-flex;align-items:center}
+      nav.mainnav a:hover{background:var(--surface-2);color:var(--ink)}
+      .top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .12s ease, box-shadow .12s ease;min-height:42px}
+      .btn:active{transform:scale(.97)}
+      .btn-grad{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.35)}
+      .btn-grad:hover{box-shadow:0 10px 24px rgba(124,58,237,.45)}
+      .btn-ghost{background:var(--surface-2);color:var(--ink)}
+      .btn-ghost:hover{background:var(--surface-3)}
+      .btn-white{background:#fff;color:#6d28d9}
+      @media (max-width:900px){ nav.mainnav{display:none} .logo{font-size:26px} header.topbar{padding:8px 14px;gap:10px} }
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;overflow:hidden;background:var(--surface);border-bottom:1px solid var(--line)}
+      .hero-inner{max-width:1180px;margin:0 auto;padding:56px 20px 46px;text-align:center;position:relative;z-index:2}
+      .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;letter-spacing:-1.5px;line-height:1.08;margin:0 0 14px}
+      .hero h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .hero p.sub{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:720px;margin:0 auto 26px;line-height:1.55}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+      .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:500;min-height:36px}
+      .chip:hover{border-color:var(--violet);color:var(--violet)}
+      .hero-blobs{position:absolute;inset:0;z-index:1;pointer-events:none}
+      .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+      .blob.b1{width:420px;height:420px;background:#7C3AED;top:-160px;left:-120px}
+      .blob.b2{width:460px;height:460px;background:#0F172A;bottom:-220px;right:-120px}
+      .blob.b3{width:260px;height:260px;background:#A855F7;top:30%;left:56%;opacity:.28}
+      @media (prefers-color-scheme: dark){ .blob{opacity:.28} }
+
+      /* ---------- Sections ---------- */
+      section.block{max-width:1180px;margin:0 auto;padding:52px 20px 8px}
+      section.block > h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.6px;margin:0 0 6px}
+      section.block > p.lede{color:var(--muted);font-size:16px;margin:0 0 26px;max-width:760px;line-height:1.55}
+
+      /* ---------- Tool shell ---------- */
+      .tool-shell{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:360px 1fr;gap:26px;align-items:start}
+      .tool-shell h3{margin:0 0 4px;font-size:20px;font-weight:700}
+      .tool-shell .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+      .preview-box{background:var(--workspace);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;min-height:340px;gap:14px}
+      .preview-box canvas{max-width:100%;height:auto;box-shadow:0 14px 40px rgba(10,10,40,.25);border-radius:8px;background:#fff}
+      .field{margin-bottom:12px}
+      .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+      .field input[type="text"],.field input[type="email"],.field input[type="tel"],.field input[type="url"],.field textarea,.field select{width:100%;font-family:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+      .field textarea{resize:vertical;min-height:76px}
+      .field input[type="color"]{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:3px;cursor:pointer}
+      .field input[type="range"]{width:100%;accent-color:var(--violet)}
+      .type-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+      .type-tab{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;color:var(--ink-2);min-height:38px}
+      .type-tab.active{background:var(--grad);color:#fff;border-color:transparent}
+      .type-tab:hover{border-color:var(--violet)}
+      .prop-row{display:flex;gap:8px}
+      .prop-row .btn{flex:1;padding:9px 6px;font-size:13px}
+      .mini-btn{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;flex:1;min-height:38px}
+      .mini-btn:hover{border-color:var(--violet)}
+      .payload-box{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted);word-break:break-all;line-height:1.5}
+      .payload-box b{color:var(--ink-2)}
+      .color-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .check-row{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);margin-bottom:12px}
+      .check-row input{accent-color:var(--violet);width:16px;height:16px}
+      .qr-note{font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center}
+      @media (max-width:900px){ .tool-shell{grid-template-columns:1fr} }
+
+      /* ---------- Bulk grid ---------- */
+      .bulk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:18px}
+      .bulk-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+      .bulk-card canvas{width:150px;height:150px;max-width:100%;border-radius:6px}
+      .bulk-card p{font-size:12.5px;color:var(--ink-2);margin:10px 0;word-break:break-all;line-height:1.4;min-height:34px}
+      .bulk-card .mini-btn{width:100%}
+
+      /* ---------- Features / tag cloud / FAQ ---------- */
+      .feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+      .feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      .feat .f-ico{width:44px;height:44px;border-radius:12px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+      .feat .f-ico svg{width:23px;height:23px;color:var(--violet)}
+      .feat b{font-size:15.5px;display:block;margin-bottom:5px}
+      .feat p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+      .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+      .tag-cloud a{text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:500;color:var(--ink-2);min-height:36px;display:inline-flex;align-items:center}
+      .tag-cloud a:hover{border-color:var(--violet);color:var(--violet)}
+      details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}
+      details.faq summary{font-weight:600;font-size:15.5px;padding:13px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+      details.faq summary::-webkit-details-marker{display:none}
+      details.faq summary::after{content:"+";font-size:22px;color:var(--violet);font-weight:400}
+      details.faq[open] summary::after{content:"–"}
+      details.faq p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0 0 16px}
+
+      /* ---------- CTA + footer ---------- */
+      .cta{margin:56px auto 0;max-width:1180px;padding:0 20px}
+      .cta-inner{background:var(--grad);border-radius:20px;padding:44px 26px;text-align:center;color:#fff}
+      .cta-inner h2{margin:0 0 8px;font-size:clamp(24px,3.6vw,36px);font-weight:800;letter-spacing:-.6px}
+      .cta-inner p{margin:0 auto 22px;max-width:560px;opacity:.94;font-size:16px;line-height:1.55}
+      footer.site{margin-top:56px;background:var(--surface);border-top:1px solid var(--line)}
+      .foot-grid{max-width:1180px;margin:0 auto;padding:40px 20px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px}
+      .foot-grid h5{margin:0 0 12px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+      .foot-grid ul{list-style:none;margin:0;padding:0}
+      .foot-grid li{margin-bottom:4px}
+      .foot-grid a{text-decoration:none;font-size:13.5px;color:var(--ink-2);display:inline-block;padding:5px 0;min-height:32px}
+      .foot-grid a:hover{color:var(--violet)}
+      .foot-base{max-width:1180px;margin:0 auto;padding:18px 20px 30px;border-top:1px solid var(--line);margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--muted);font-size:13px}
+
+      .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#14141f;color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s ease;z-index:200;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="topbar">
+      <a class="logo" href="#top" aria-label="QRForge home"><span>QRForge</span><small>FREE QR CODE GENERATOR</small></a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="#generator">QR Generator</a>
+        <a href="#bulk">Bulk QR Codes</a>
+        <a href="#business">For Business</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn btn-ghost" href="#bulk">Bulk QR codes</a>
+        <a class="btn btn-grad" href="#generator">Make a QR code</a>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <div class="hero" id="top">
+      <div class="hero-blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+      <div class="hero-inner">
+        <h1>Create a free <span class="grad-text">QR code</span> in seconds</h1>
+        <p class="sub">QRForge turns any link, text, Wi-Fi network, email or phone number into a scannable QR code. Customize the colors and size, then download it as a crisp PNG or SVG — free forever, no sign-up, no watermark.</p>
+        <a class="btn btn-grad" href="#generator" style="font-size:16px;padding:13px 30px">Generate my QR code — free</a>
+        <div class="chips" aria-label="Popular QR code uses">
+          <button class="chip" data-qr="url">QR code for a website</button>
+          <button class="chip" data-qr="wifi">Wi-Fi QR code</button>
+          <button class="chip" data-qr="text">Text QR code</button>
+          <button class="chip" data-qr="email">Email QR code</button>
+          <button class="chip" data-qr="phone">Phone QR code</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= QR GENERATOR ================= -->
+    <section class="block" id="generator">
+      <h2>Free QR code generator</h2>
+      <p class="lede">Pick what your QR code should do, type the details, and watch it update live. Your code is generated entirely in your browser — nothing you type is ever sent to a server.</p>
+      <div class="tool-shell">
+        <div>
+          <h3>Your QR code content</h3>
+          <p class="hint">Choose a type, then fill in the details. The preview updates as you type.</p>
+
+          <div class="type-tabs" id="typeTabs" role="tablist" aria-label="QR code type">
+            <button type="button" class="type-tab active" data-type="url" role="tab">Website link</button>
+            <button type="button" class="type-tab" data-type="text" role="tab">Text</button>
+            <button type="button" class="type-tab" data-type="wifi" role="tab">Wi-Fi</button>
+            <button type="button" class="type-tab" data-type="email" role="tab">Email</button>
+            <button type="button" class="type-tab" data-type="phone" role="tab">Phone</button>
+          </div>
+
+          <!-- URL -->
+          <div class="qr-form" id="form-url">
+            <div class="field"><label for="inUrl">Website address</label>
+              <input type="url" id="inUrl" value="https://example.com" placeholder="https://your-website.com" />
+            </div>
+            <p class="hint">People who scan the code will open this page in their browser.</p>
+          </div>
+
+          <!-- Text -->
+          <div class="qr-form" id="form-text" hidden>
+            <div class="field"><label for="inText">Your text</label>
+              <textarea id="inText" placeholder="Type any message, note or plain text…">Hello! Scan me with your phone camera.</textarea>
+            </div>
+            <p class="hint">Scanners will see this text on their phone screen. Keep it under 300 characters for the cleanest code.</p>
+          </div>
+
+          <!-- Wi-Fi -->
+          <div class="qr-form" id="form-wifi" hidden>
+            <div class="field"><label for="inSsid">Wi-Fi network name (SSID)</label>
+              <input type="text" id="inSsid" value="MyHomeWiFi" placeholder="e.g. CafeWiFi" maxlength="32" />
+            </div>
+            <div class="field"><label for="inWifiPass">Wi-Fi password</label>
+              <input type="text" id="inWifiPass" value="coffee1234" placeholder="Network password" maxlength="63" />
+            </div>
+            <div class="field"><label for="inWifiEnc">Security type</label>
+              <select id="inWifiEnc">
+                <option value="WPA" selected>WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">No password (open network)</option>
+              </select>
+            </div>
+            <label class="check-row"><input type="checkbox" id="inWifiHidden" /> This is a hidden network</label>
+            <p class="hint">Guests scan the code and join your Wi-Fi without typing the password.</p>
+          </div>
+
+          <!-- Email -->
+          <div class="qr-form" id="form-email" hidden>
+            <div class="field"><label for="inEmail">Email address</label>
+              <input type="email" id="inEmail" value="hello@example.com" placeholder="you@example.com" />
+            </div>
+            <div class="field"><label for="inSubject">Subject (optional)</label>
+              <input type="text" id="inSubject" value="Hello from your QR code" placeholder="Email subject" />
+            </div>
+            <div class="field"><label for="inBody">Message (optional)</label>
+              <textarea id="inBody" placeholder="Write a short message…">Hi! I scanned your QR code.</textarea>
+            </div>
+            <p class="hint">Scanning opens the visitor's email app with a new message already addressed to you.</p>
+          </div>
+
+          <!-- Phone -->
+          <div class="qr-form" id="form-phone" hidden>
+            <div class="field"><label for="inPhone">Phone number</label>
+              <input type="tel" id="inPhone" value="+1 555 010 2030" placeholder="+1 555 000 0000" />
+            </div>
+            <p class="hint">Scanning opens the phone app ready to call this number. Include the country code for international callers.</p>
+          </div>
+
+          <h3 style="margin-top:22px">Style your code</h3>
+          <div class="color-row">
+            <div class="field"><label for="fgColor">Code color</label><input type="color" id="fgColor" value="#0F172A" /></div>
+            <div class="field"><label for="bgColor">Background color</label><input type="color" id="bgColor" value="#ffffff" /></div>
+          </div>
+          <div class="field"><label for="qrSize">Download size</label>
+            <select id="qrSize">
+              <option value="256">Small — 256 × 256 px</option>
+              <option value="512" selected>Medium — 512 × 512 px</option>
+              <option value="1024">Large — 1024 × 1024 px (print quality)</option>
+            </select>
+          </div>
+          <div class="field"><label for="ecLevel">Error correction (how damaged the code can get and still scan)</label>
+            <select id="ecLevel">
+              <option value="L">Low (L) — smallest code</option>
+              <option value="M" selected>Medium (M) — recommended</option>
+              <option value="Q">Quartile (Q) — tougher</option>
+              <option value="H">High (H) — survives the most damage</option>
+            </select>
+          </div>
+          <div class="field"><label>Quiet zone (white border) — <span id="quietVal">4 modules</span></label>
+            <input type="range" id="quietZone" min="0" max="8" value="4" />
+          </div>
+          <div class="prop-row">
+            <button class="btn btn-ghost" id="resetStyle" type="button">Reset style</button>
+            <button class="btn btn-ghost" id="copyPayload" type="button">Copy code text</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="preview-box">
+            <canvas id="qrCanvas" width="512" height="512" aria-label="QR code preview"></canvas>
+            <div class="payload-box" id="payloadBox"><b>Encoded as:</b> <span id="payloadText"></span></div>
+            <div class="prop-row" style="width:100%">
+              <button class="btn btn-grad" id="dlPng" type="button">Download PNG</button>
+              <button class="btn btn-ghost" id="dlSvg" type="button">Download SVG</button>
+            </div>
+            <p class="qr-note">Tip: test your code with your phone camera before printing it. A code printed at least 2 × 2 cm scans reliably at close range.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BULK QR ================= -->
+    <section class="block" id="bulk">
+      <h2>Bulk QR code maker</h2>
+      <p class="lede">Need many codes at once? Paste one link or text per line — up to 20 at a time — and QRForge builds them all in one click. Perfect for product labels, table numbers, tickets and inventory tags.</p>
+      <div class="tool-shell" style="grid-template-columns:1fr">
+        <div>
+          <div class="field"><label for="bulkInput">One link or text per line (up to 20)</label>
+            <textarea id="bulkInput" style="min-height:120px" placeholder="https://example.com/product-1&#10;https://example.com/product-2&#10;Table 12 — please scan to order">https://example.com/product-1
+https://example.com/product-2
+https://example.com/product-3</textarea>
+          </div>
+          <div class="prop-row" style="max-width:420px">
+            <button class="btn btn-grad" id="bulkGo" type="button">Generate all QR codes</button>
+            <button class="btn btn-ghost" id="bulkClear" type="button">Clear</button>
+          </div>
+          <div class="bulk-grid" id="bulkGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOR BUSINESS ================= -->
+    <section class="block" id="business">
+      <h2>QR codes for business</h2>
+      <p class="lede">A printed QR code is the cheapest bridge between the real world and your online presence. Here is where businesses use QRForge codes every day.</p>
+      <div class="feat-grid">
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><b>Restaurant menus</b><p>Print a QR code on every table and let guests open the menu on their phone. Update the menu page any time — the printed code never changes.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></div><b>Product packaging</b><p>Link a box, bottle or label to instructions, a how-to video or a warranty page. Customers scan instead of searching.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><b>Events &amp; tickets</b><p>Put a code on posters, flyers and tickets that opens the booking page, the venue map or the event schedule in one tap.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><b>Real estate &amp; shops</b><p>A code in the window sends passers-by straight to the listing, the catalogue or your Google Maps location — even when the shop is closed.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 12 22 2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.4"/></svg></div><b>Discounts &amp; offers</b><p>Print a code on a flyer or receipt that opens a coupon page. One scan, one offer — no app download needed.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><b>Contact cards</b><p>Share your phone number, email and website with one code on a business card. The visitor saves your details without typing a thing.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="block" id="features">
+      <h2>Why generate QR codes with QRForge?</h2>
+      <p class="lede">Fast, private and genuinely free — every feature works in your browser, with no account and no watermark on your codes.</p>
+      <div class="feat-grid">
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><b>Instant &amp; live preview</b><p>Your code updates the moment you type. No waiting, no “generate” button to hunt for — what you see is exactly what you download.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b>Private by design</b><p>Codes are built on your own device. Your links, Wi-Fi passwords and messages are never uploaded to any server.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg></div><b>PNG &amp; SVG downloads</b><p>Download a crisp PNG for screens and social media, or an SVG that scales to any size — perfect for print, posters and packaging.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9M12 7a5 5 0 0 1 5 5M12 11a1 1 0 0 1 1 1"/></svg></div><b>Wi-Fi, email &amp; phone codes</b><p>Not just links: make codes that join a Wi-Fi network, open a pre-written email, or start a phone call with one scan.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><b>Bulk QR codes</b><p>Create up to 20 codes in one go from a simple list — ideal for product labels, table numbers, tickets and stock tags.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><b>Free forever, no watermark</b><p>No sign-up, no trial, no limits on how many codes you make — and your codes never expire and never carry our logo.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= POPULAR USES ================= -->
+    <section class="block" id="uses">
+      <h2>Popular QR code ideas</h2>
+      <p class="lede">Not sure what to put in a code? Start with one of these — tap a topic to open the right generator.</p>
+      <div class="tag-cloud">
+        <a href="#generator" data-qr="url">#QRCodeForWebsite</a><a href="#generator" data-qr="wifi">#WiFiQRCode</a><a href="#generator" data-qr="text">#TextQRCode</a><a href="#generator" data-qr="email">#EmailQRCode</a><a href="#generator" data-qr="phone">#PhoneQRCode</a><a href="#business">#MenuQRCode</a><a href="#business">#QRCodeForBusiness</a><a href="#bulk">#BulkQRCodes</a><a href="#generator">#FreeQRCodeGenerator</a><a href="#business">#QRCodeForRestaurant</a><a href="#business">#QRCodeForPackaging</a><a href="#business">#QRCodeForEvents</a><a href="#business">#QRCodeForRealEstate</a><a href="#generator">#CustomQRCode</a><a href="#generator">#QRCodePNG</a><a href="#generator">#QRCodeSVG</a><a href="#business">#QRCodeForTickets</a><a href="#business">#QRCodeForCoupons</a><a href="#business">#QRCodeForContact</a><a href="#generator">#QRCodeMaker</a>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="block" id="faq">
+      <h2>Frequently asked questions</h2>
+      <p class="lede">Quick answers about making free QR codes with QRForge.</p>
+      <details class="faq"><summary>Is QRForge really free?</summary><p>Yes. The QR code generator, the bulk QR maker and every download are free, with no sign-up and no watermark. You can create as many codes as you like.</p></details>
+      <details class="faq"><summary>Do my QR codes expire?</summary><p>No. QRForge codes are static — the link or text is stored inside the code itself, not on our servers — so a code you print today will still scan years from now, as long as the link it points to still works.</p></details>
+      <details class="faq"><summary>How do I make a Wi-Fi QR code?</summary><p>Choose the Wi-Fi tab, type your network name (SSID), password and security type (usually WPA/WPA2), and download the code. Guests scan it with their phone camera and join your network without typing the password.</p></details>
+      <details class="faq"><summary>What is the difference between PNG and SVG downloads?</summary><p>PNG is a picture file — best for websites, social media and documents. SVG is a vector file that stays perfectly sharp at any size — best for print, posters, packaging and large signs. Both are free to download.</p></details>
+      <details class="faq"><summary>Is my Wi-Fi password or personal data safe here?</summary><p>Yes. Every code is generated entirely in your browser using JavaScript. Nothing you type is sent to a server, stored or shared. Close the page and it is gone from memory.</p></details>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <div class="cta">
+      <div class="cta-inner">
+        <h2>Make your first QR code — it’s free</h2>
+        <p>Link, text, Wi-Fi, email or phone — pick a type, style it your way, and download a code that scans anywhere. No account, no watermark, no cost.</p>
+        <a class="btn btn-white" href="#generator" style="font-size:16px;padding:13px 30px">Generate a QR code now</a>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="#top" style="font-size:26px"><span>QRForge</span></a>
+          <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:12px 0 0;max-width:260px">The free online QR code generator. Create scannable codes for links, text, Wi-Fi, email and phone — and download them as PNG or SVG, free forever.</p>
+        </div>
+        <div><h5>Generate</h5><ul>
+          <li><a href="#generator" data-qr="url">Website QR code</a></li><li><a href="#generator" data-qr="wifi">Wi-Fi QR code</a></li><li><a href="#generator" data-qr="text">Text QR code</a></li><li><a href="#generator" data-qr="email">Email QR code</a></li><li><a href="#generator" data-qr="phone">Phone QR code</a></li><li><a href="#bulk">Bulk QR codes</a></li>
+        </ul></div>
+        <div><h5>Use it for</h5><ul>
+          <li><a href="#business">Restaurant menus</a></li><li><a href="#business">Product packaging</a></li><li><a href="#business">Events &amp; tickets</a></li><li><a href="#business">Real estate</a></li><li><a href="#business">Discounts &amp; offers</a></li><li><a href="#business">Contact cards</a></li>
+        </ul></div>
+        <div><h5>Contact Us</h5><ul>
+          <li><a href="mailto:guruw8702@gmail.com">guruw8702@gmail.com</a></li>
+          <li><a href="#faq">Help &amp; FAQ</a></li>
+          <li><a href="#features">Why QRForge?</a></li>
+          <li><a href="#uses">Popular QR ideas</a></li>
+        </ul></div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 QRForge — Free QR Code Generator. Made for everyone.</span>
+        <span>QRForge is an independent free tool and is not affiliated with any other company.</span>
+        <span>QR code generator • Bulk QR codes • Free PNG &amp; SVG downloads</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script>
+    'use strict';
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+    /* ---------- Toast ---------- */
+    let toastTimer = null;
+    function toast(msg){
+      const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    function downloadURI(uri, name){
+      const a = document.createElement('a'); a.href = uri; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    /* ---------- QR core (qrcode-generator, all client-side) ---------- */
+    let currentType = 'url';
+    let lastQR = null, lastPayload = '';
+
+    function buildQR(text, ecLevel){
+      if (typeof qrcode === 'undefined') return null;
+      for (let type = 1; type <= 40; type++){
+        try {
+          const q = qrcode(type, ecLevel);
+          q.addData(text);
+          q.make();
+          return q;
+        } catch (e) { /* too much data for this version — try the next */ }
+      }
+      return null;
+    }
+
+    function renderToCanvas(canvas, qr, size, fg, bg, quiet){
+      const count = qr.getModuleCount();
+      const total = count + quiet * 2;
+      const cell = size / total;
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = fg;
+      for (let r = 0; r < count; r++){
+        for (let c = 0; c < count; c++){
+          if (qr.isDark(r, c)){
+            ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell) + 0.5, Math.ceil(cell) + 0.5);
+          }
+        }
+      }
+    }
+
+    function buildSVG(qr, size, fg, bg, quiet){
+      const count = qr.getModuleCount();
+      const total = count + quiet * 2;
+      let rects = '';
+      for (let r = 0; r < count; r++){
+        for (let c = 0; c < count; c++){
+          if (qr.isDark(r, c)) rects += '<rect x="' + (c + quiet) + '" y="' + (r + quiet) + '" width="1" height="1"/>';
+        }
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + total + ' ' + total + '"><rect width="' + total + '" height="' + total + '" fill="' + bg + '"/><g fill="' + fg + '">' + rects + '</g></svg>';
+    }
+
+    /* ---------- Payload builders per type ---------- */
+    function escWifi(s){ return String(s).replace(/([\\;,:"])/g, '\\$1'); }
+    function getPayload(){
+      if (currentType === 'url'){
+        let u = $('#inUrl').value.trim();
+        return u || 'https://example.com';
+      }
+      if (currentType === 'text'){
+        return $('#inText').value.trim() || 'Hello! Scan me with your phone camera.';
+      }
+      if (currentType === 'wifi'){
+        const ssid = $('#inSsid').value.trim();
+        const enc = $('#inWifiEnc').value;
+        const hidden = $('#inWifiHidden').checked ? 'true' : 'false';
+        if (enc === 'nopass') return 'WIFI:T:nopass;S:' + escWifi(ssid) + ';H:' + hidden + ';;';
+        const pass = $('#inWifiPass').value;
+        return 'WIFI:T:' + enc + ';S:' + escWifi(ssid) + ';P:' + escWifi(pass) + ';H:' + hidden + ';;';
+      }
+      if (currentType === 'email'){
+        const addr = $('#inEmail').value.trim() || 'hello@example.com';
+        const params = [];
+        const sub = $('#inSubject').value.trim();
+        const body = $('#inBody').value.trim();
+        if (sub) params.push('subject=' + encodeURIComponent(sub));
+        if (body) params.push('body=' + encodeURIComponent(body));
+        return 'mailto:' + addr + (params.length ? '?' + params.join('&') : '');
+      }
+      if (currentType === 'phone'){
+        const num = $('#inPhone').value.trim().replace(/[\s\-()]/g, '');
+        return 'tel:' + (num || '+15550102030');
+      }
+      return '';
+    }
+
+    /* ---------- Live preview ---------- */
+    let qrTimer = null;
+    function updateQR(){
+      clearTimeout(qrTimer);
+      qrTimer = setTimeout(() => {
+        if (typeof qrcode === 'undefined'){
+          $('#payloadText').textContent = 'QR library could not be loaded — please check your connection and refresh the page.';
+          return;
+        }
+        const payload = getPayload();
+        const ec = $('#ecLevel').value;
+        const size = parseInt($('#qrSize').value, 10);
+        const fg = $('#fgColor').value;
+        const bg = $('#bgColor').value;
+        const quiet = parseInt($('#quietZone').value, 10);
+        $('#quietVal').textContent = quiet + (quiet === 1 ? ' module' : ' modules');
+        const qr = buildQR(payload, ec);
+        if (!qr){
+          $('#payloadText').textContent = 'That text is too long for a QR code — please shorten it.';
+          return;
+        }
+        lastQR = qr; lastPayload = payload;
+        renderToCanvas($('#qrCanvas'), qr, size, fg, bg, quiet);
+        $('#payloadText').textContent = payload;
+      }, 120);
+    }
+
+    function setType(t){
+      currentType = t;
+      $$('#typeTabs .type-tab').forEach(b => b.classList.toggle('active', b.dataset.type === t));
+      $$('.qr-form').forEach(f => { f.hidden = f.id !== 'form-' + t; });
+      updateQR();
+    }
+
+    /* ---------- Downloads ---------- */
+    $('#dlPng').addEventListener('click', () => {
+      if (!lastQR){ toast('Nothing to download yet — enter some content first.'); return; }
+      downloadURI($('#qrCanvas').toDataURL('image/png'), 'qrforge-code-' + currentType + '.png');
+      toast('PNG downloaded — free, no watermark.');
+    });
+    $('#dlSvg').addEventListener('click', () => {
+      if (!lastQR){ toast('Nothing to download yet — enter some content first.'); return; }
+      const size = parseInt($('#qrSize').value, 10);
+      const svg = buildSVG(lastQR, size, $('#fgColor').value, $('#bgColor').value, parseInt($('#quietZone').value, 10));
+      downloadURI('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 'qrforge-code-' + currentType + '.svg');
+      toast('SVG downloaded — scales to any size.');
+    });
+    $('#copyPayload').addEventListener('click', () => {
+      const text = lastPayload || getPayload();
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(() => toast('Code text copied to clipboard.')).catch(() => toast('Copy failed — select the text above instead.'));
+      } else { toast('Clipboard not available in this browser.'); }
+    });
+    $('#resetStyle').addEventListener('click', () => {
+      $('#fgColor').value = '#0F172A'; $('#bgColor').value = '#ffffff';
+      $('#qrSize').value = '512'; $('#ecLevel').value = 'M'; $('#quietZone').value = '4';
+      updateQR(); toast('Style reset to defaults.');
+    });
+
+    /* ---------- Wire up controls ---------- */
+    $$('#typeTabs .type-tab').forEach(b => b.addEventListener('click', () => setType(b.dataset.type)));
+    ['inUrl','inText','inSsid','inWifiPass','inWifiEnc','inWifiHidden','inEmail','inSubject','inBody','inPhone'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateQR);
+      if (el) el.addEventListener('change', updateQR);
+    });
+    ['fgColor','bgColor','qrSize','ecLevel','quietZone'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el){ el.addEventListener('input', updateQR); el.addEventListener('change', updateQR); }
+    });
+    $$('[data-qr]').forEach(el => el.addEventListener('click', () => {
+      setType(el.dataset.qr);
+      const gen = $('#generator');
+      if (gen) gen.scrollIntoView({ behavior:'smooth' });
+    }));
+
+    /* ---------- Bulk QR maker ---------- */
+    function makeBulk(){
+      const grid = $('#bulkGrid');
+      grid.innerHTML = '';
+      if (typeof qrcode === 'undefined'){ toast('QR library could not be loaded — check your connection and refresh.'); return; }
+      const lines = $('#bulkInput').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 20);
+      if (!lines.length){ toast('Paste at least one link or text first.'); return; }
+      const fg = $('#fgColor').value, bg = $('#bgColor').value;
+      lines.forEach((line, i) => {
+        const qr = buildQR(line, 'M');
+        if (!qr) return;
+        const card = document.createElement('div');
+        card.className = 'bulk-card';
+        const cv = document.createElement('canvas');
+        renderToCanvas(cv, qr, 300, fg, bg, 4);
+        const label = document.createElement('p');
+        label.textContent = line;
+        const btn = document.createElement('button');
+        btn.className = 'mini-btn'; btn.type = 'button'; btn.textContent = 'Download PNG';
+        btn.addEventListener('click', () => downloadURI(cv.toDataURL('image/png'), 'qrforge-bulk-' + (i + 1) + '.png'));
+        card.appendChild(cv); card.appendChild(label); card.appendChild(btn);
+        grid.appendChild(card);
+      });
+      toast(lines.length + ' QR code' + (lines.length === 1 ? '' : 's') + ' generated.');
+    }
+    $('#bulkGo').addEventListener('click', makeBulk);
+    $('#bulkClear').addEventListener('click', () => { $('#bulkInput').value = ''; $('#bulkGrid').innerHTML = ''; });
+
+    /* ---------- Init ---------- */
+    window.addEventListener('load', () => {
+      if (typeof qrcode === 'undefined'){
+        $('#payloadText').textContent = 'QR library could not be loaded — please check your connection and refresh the page.';
+      }
+      updateQR();
+    });
+    updateQR();
+    </script>
+  </body>
+</html>
